@@ -24,7 +24,7 @@ def database(config, *, ingest=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['build', 'load', 'verify', 'export', 'restore',
-                                           'retrieve', 'preflight', 'investigate'])
+                                           'retrieve', 'evaluate', 'preflight', 'investigate'])
     parser.add_argument('--config', type=Path)
     parser.add_argument('--release', type=Path, default=ROOT/'datasets/releases/shared-dev-v1')
     parser.add_argument('--build', type=Path)
@@ -64,7 +64,7 @@ def main(argv=None):
             elif args.command == 'retrieve':
                 result = pipeline.retrieve(args.build, args.output, store, incident_path=args.incident, case=args.case)
             else:
-                raise ValueError('Unsupported command')
+                result = pipeline.evaluate(args.release, args.build, args.output, store)
         finally:
             store.close()
     print(json.dumps(result, ensure_ascii=True, indent=2))
