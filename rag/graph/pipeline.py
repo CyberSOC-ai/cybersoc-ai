@@ -4,10 +4,13 @@
 from pathlib import Path
 
 
+import re
 
 
+import time
 
 
+from ai.runtime.contracts import contract_validators, RunnerUnavailable, RunnerTimeout
 
 
 from rag.vector.data import digest, identity, incidents, load, save, asset
@@ -16,12 +19,13 @@ from rag.vector.data import digest, identity, incidents, load, save, asset
 from . import artifacts
 
 
-from .etl import build_batch, documents_for
+from .etl import build_batch, documents_for, ROOT
 
 
 from .load import load_batch, verify_loaded
 
 
+from .retrieval import GraphRetriever
 
 
 def build(release, output, config, raw_alerts=None):
@@ -81,3 +85,46 @@ def populate(build_path, output, store):
     save(target/'receipt.json', result)
     artifacts.seal(target, {'kind': 'graph-load-v1'})
     return result
+
+
+def retrieve(build_path, output, store, *, incident_path=None, case=None):
+    batch, docs, config, m = artifacts.build_artifact(build_path)
+    inputs = [load(incident_path)] if incident_path else load(Path(build_path)/'inputs.json')
+    if case:
+        inputs = [i for i in inputs if i['incident_id'] == case]
+    if not inputs:
+        raise ValueError('No matching incident')
+    for incident in inputs:
+        contract_validators(ROOT)['incident'].validate(incident)
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', incident['incident_id']):
+            raise ValueError('Unsafe incident filename')
+        expected = m['incident_hashes'].get(incident['incident_id'])
+        if expected and expected != identity(incident):
+            raise ValueError('Incident conflicts with indexed source identity')
+    target = artifacts.destination(output, build_path)
+    report = {'kind': 'graph-packets-v1', 'build_sha256': digest(Path(build_path)/'manifest.json'),
+              'configuration_sha256': identity(config), 'cases': [], 'status': 'ok'}
+    try:
+        store.ready(read_only=True)
+        verify_loaded(store, batch)
+        retriever = GraphRetriever(store, docs, config, report['build_sha256'])
+        for incident in inputs:
+            started = time.monotonic()
+            try:
+                packet = retriever.search(incident)
+            except (RunnerUnavailable, RunnerTimeout) as exc:
+                packet = {'status': 'error', 'evidence': [], 'incident_id': incident['incident_id'],
+                    'incident_sha256': identity(incident), 'build_sha256': report['build_sha256'],
+                    'configuration_sha256': identity(config),
+                    'error': {'code': 'timeout' if isinstance(exc, RunnerTimeout) else 'dependency_unavailable',
+                              'message': 'Graph retrieval did not complete.', 'retryable': True}}
+                report['status'] = 'completed_with_failures'
+            packet.update(incident=incident, elapsed_seconds=time.monotonic()-started)
+            save(target/(incident['incident_id']+'.json'), packet)
+            report['cases'].append({'incident_id': incident['incident_id'], 'status': packet['status']})
+    except BaseException:
+        report['status'] = 'failed'
+        raise
+    finally:
+        artifacts.seal(target, report)
+    return report
