@@ -8,6 +8,8 @@
 !rag/vector/
 !rag/vector/requirements.txt
 !rag/vector/Dockerfile
+!rag/graph/
+!rag/graph/Dockerfile
 
 !ai/
 !ai/runtime/

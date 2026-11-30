@@ -46,3 +46,16 @@ jobs:
         run: docker compose run --rm -T dev python -B -m unittest discover -s tests/knowledge_graph -v
       - name: Run offline Graph RAG tests
         run: docker compose run --rm -T dev python -B -m unittest discover -s tests/graph -v
+      - name: Run live Neo4j Graph RAG tests
+        run: |
+          docker pull neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5
+          mkdir -p artifacts
+          chmod 0777 artifacts
+          docker compose run --rm -T -v "$PWD/artifacts:/workspace/artifacts" dev python -B -m tests.graph_live.make_fixture artifacts/graph-live/build
+          python3 infrastructure/graph_service.py --name cybersoc-graph-live --volume cybersoc-graph-live-data start
+          python3 infrastructure/graph_service.py --name cybersoc-graph-live --volume cybersoc-graph-live-data run load --build artifacts/graph-live/build --output artifacts/graph-live/load
+          python3 infrastructure/graph_service.py --name cybersoc-graph-live --volume cybersoc-graph-live-data readonly
+          python3 infrastructure/graph_service.py --name cybersoc-graph-live --volume cybersoc-graph-live-data test
+      - name: Stop task-owned graph test service
+        if: always()
+        run: python3 infrastructure/graph_service.py --name cybersoc-graph-live --volume cybersoc-graph-live-data stop
