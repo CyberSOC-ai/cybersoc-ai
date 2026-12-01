@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 
-from rag.vector.data import identity, incidents, load, save, asset
+from rag.vector.data import digest, identity, incidents, load, save, asset
 
 
 from . import artifacts
@@ -19,6 +19,7 @@ from . import artifacts
 from .etl import build_batch, documents_for
 
 
+from .load import load_batch, verify_loaded
 
 
 
@@ -68,3 +69,15 @@ def build(release, output, config, raw_alerts=None):
         'incident_hashes': {i['incident_id']: identity(i) for i in inputs}})
     return {'status': 'ok', 'nodes': len(batch['nodes']), 'relationships': len(batch['relationships']),
             'coverage': report}
+
+
+def populate(build_path, output, store):
+    batch, _, _, _ = artifacts.build_artifact(build_path)
+    target = artifacts.destination(output, build_path)
+    store.ready()
+    load_batch(store, batch)
+    counts = verify_loaded(store, batch)
+    result = {'status': 'ok', 'build_sha256': digest(Path(build_path)/'manifest.json'), **counts}
+    save(target/'receipt.json', result)
+    artifacts.seal(target, {'kind': 'graph-load-v1'})
+    return result
