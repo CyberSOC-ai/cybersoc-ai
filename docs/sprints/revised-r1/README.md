@@ -75,6 +75,15 @@ Pending actual dependency checks, real integration and independent reproduction.
 
 Link run/trace/artifact identities, failed cases and scope limits when observed.
 
+Local implementation prepared and validated on 2026-11-29–30 at the user's request, left uncommitted
+for review: [Graph RAG guide](../../../rag/graph/README.md),
+[ontology](../../../knowledge-graph/README.md),
+[validation record](../../../rag/graph/EVALUATION.md) and
+[proposed ADR-003](../../adr/ADR-003.md). This adds a standalone pipeline for #97;
+it does not change owner assignments or claim B0/R1 acceptance, #98 API delivery,
+reviewer sign-off or teammate reproduction. Actual validation outcomes and limits
+are recorded in the linked evaluation record.
+
 ## Report checkpoint and retrospective
 
 Record the R2/R3 consolidation checkpoints and lessons when applicable.
