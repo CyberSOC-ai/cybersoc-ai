@@ -1,30 +1,13 @@
 """Graph preparation, verified database loading and incident-bound retrieval."""
-
-
 from pathlib import Path
-
-
 import re
-
-
 import time
 
-
 from ai.runtime.contracts import contract_validators, RunnerUnavailable, RunnerTimeout
-
-
-from rag.vector.data import digest, identity, incidents, load, save, asset
-
-
+from rag.vector.data import digest, identity, incidents, load, save, asset, manifest
 from . import artifacts
-
-
 from .etl import build_batch, documents_for, ROOT
-
-
 from .load import load_batch, verify_loaded
-
-
 from .retrieval import GraphRetriever
 
 
@@ -128,3 +111,37 @@ def retrieve(build_path, output, store, *, incident_path=None, case=None):
     finally:
         artifacts.seal(target, report)
     return report
+
+
+def evaluate(release, build_path, output, store):
+    """Only this command reads evaluator judgments. Query strings are isolated."""
+    from ai.evaluation.retrieval import aggregate, score
+    batch, docs, config, _ = artifacts.build_artifact(build_path)
+    m = manifest(release, config['release_manifest_sha256'])
+    questions = load(asset(release, m, 'evaluation/queries.json'))
+    judgments = load(asset(release, m, 'evaluation/judgments.json'))
+    labels = {q['query_id']: q for q in judgments}
+    if len(labels) != len(judgments) or {q['query_id'] for q in questions} != set(labels):
+        raise ValueError('Query/judgment mismatch')
+    target = artifacts.destination(output, release, build_path)
+    store.ready(read_only=True)
+    verify_loaded(store, batch)
+    retriever = GraphRetriever(store, docs, config, digest(Path(build_path)/'manifest.json'))
+    results, scores = [], []
+    for q in questions:
+        # No expected document or label enters the retriever.
+        packet = retriever.search_question(q['question'])
+        gold = labels[q['query_id']]
+        known = {(config['release_id'], d): 1 for d in gold['expected_supporting_documents']}
+        known.update({(config['release_id'], d): 0 for d in gold['reviewed_non_answering_documents']})
+        hits = [{'snapshot_ref': config['release_id'], 'source_record_id': e['source_record_id']}
+                for e in packet['evidence']]
+        metric = score(hits, known, config['top_k'])
+        scores.append(metric)
+        results.append({'query_id': q['query_id'], 'retrieval': packet, 'metrics': metric})
+    result = {'status': 'ok', 'query_count': len(results), 'queries': results,
+        'metrics': aggregate(scores), 'judgment_status': 'development draft; unjudged is not negative',
+        'coverage_limit': 'Explicit identifiers and lexical document-title seeds, followed by bounded graph traversal; no embeddings.'}
+    save(target/'evaluation.json', result)
+    artifacts.seal(target, {'kind': 'graph-evaluation-v1', 'build_sha256': retriever.build_sha})
+    return {'status': 'ok', 'query_count': len(results), 'metrics': result['metrics']}
