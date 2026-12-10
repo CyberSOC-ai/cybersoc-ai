@@ -1,0 +1,12 @@
+{
+  "configuration_id": "single-agent-baseline-v1",
+  "workflow": "single_agent",
+  "mode": "vector",
+  "vector_configuration_path": "rag/vector/config.json",
+  "vector_sources": ["mitre_attack", "cve", "cwe", "playbook"],
+  "max_plan_turns": 4,
+  "max_tool_calls": 3,
+  "max_evidence": 8,
+  "max_context_chars": 6000,
+  "timeout_seconds": 900
+}
