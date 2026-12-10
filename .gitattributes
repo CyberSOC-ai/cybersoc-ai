@@ -12,3 +12,12 @@ datasets/evaluation/retrieval-dev-v1/*.json text eol=lf
 
 # Preserve the Sprint 2 journal's existing CRLF bytes without treating CR as whitespace.
 docs/sprints/sprint-02/README.md whitespace=cr-at-eol
+
+# Hash-pinned runtime/policy configuration and prompts must keep LF bytes on
+# Windows checkouts, or pinned SHA-256 checks and prompt identities change.
+ai/runtime/configs/*.json text eol=lf
+ai/no_rag/prompt.txt text eol=lf
+rag/vector/config.json text eol=lf
+rag/vector/prompt.txt text eol=lf
+agents/*.txt text eol=lf
+agents/config.json text eol=lf

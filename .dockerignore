@@ -12,3 +12,7 @@
 !ai/
 !ai/runtime/
 !ai/runtime/Dockerfile
+
+!agents/
+!agents/requirements.txt
+!agents/Dockerfile
