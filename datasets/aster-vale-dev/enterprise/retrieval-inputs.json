@@ -1,0 +1,22 @@
+{
+  "table_files": [
+    "enterprise/departments.json",
+    "enterprise/people.jsonl",
+    "enterprise/access_and_change_requests.jsonl",
+    "enterprise/account_events.jsonl",
+    "enterprise/applications.jsonl",
+    "enterprise/assets.jsonl",
+    "enterprise/authentication_events.jsonl",
+    "enterprise/configuration_inventory.jsonl",
+    "enterprise/file_audit.jsonl",
+    "enterprise/identity_directory.jsonl",
+    "enterprise/network_segments.jsonl",
+    "enterprise/service_events.jsonl",
+    "enterprise/sessions.jsonl",
+    "enterprise/software_inventory.jsonl",
+    "enterprise/web_requests.jsonl"
+  ],
+  "public_source_collection": "soc-rag-source-01",
+  "public_manifest_sha256": "eeda6bef7e62dd3574ac18fed9901dfddd68c47f8dfb1962ea24432637a51b4c",
+  "public_ingestion_policy": "Scope publisher assets per benchmark run and record version and source identity for each retained object."
+}

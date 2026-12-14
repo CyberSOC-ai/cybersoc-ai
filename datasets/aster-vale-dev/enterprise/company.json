@@ -1,0 +1,32 @@
+{
+  "company": "Aster Vale Distribution",
+  "domain": "aster-vale.example",
+  "business": "Regional wholesale distributor with online ordering and warehouse fulfillment",
+  "data_origin": "fictional",
+  "company_id": "ORG-AVD",
+  "sites": [
+    {
+      "site_id": "SITE-HQ",
+      "function": "Finance, planning and customer services"
+    },
+    {
+      "site_id": "SITE-DC",
+      "function": "Warehouse and distribution"
+    }
+  ],
+  "approval_policy": {
+    "change_scope_keys": [
+      "asset_id",
+      "operation",
+      "target"
+    ],
+    "execution_window": "Half-open UTC interval. Work falls under a request only if its reference and scope match.",
+    "access_scope_keys": [
+      "asset_id",
+      "principal_id",
+      "operation",
+      "target"
+    ],
+    "missing_join": "An operation without a matching authorization record has an unresolved disposition."
+  }
+}

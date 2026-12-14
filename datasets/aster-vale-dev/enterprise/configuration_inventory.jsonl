@@ -1,0 +1,2 @@
+{"asset_id": "AST-A9005352E428", "available_at": "2026-12-16T07:22:14.558Z", "component": "OpenSSH client", "effective_value": "yes", "observed_at": "2026-12-16T06:48:14.558Z", "record_id": "CFG-53F0F2FBACEF", "scope": "managed SSH destinations", "setting": "VerifyHostKeyDNS"}
+{"asset_id": "AST-8E706FE730E0", "available_at": "2026-12-21T04:52:26.567Z", "component": "OpenSSH client", "effective_value": "no", "observed_at": "2026-12-21T04:15:26.567Z", "record_id": "CFG-BC03556C2E72", "scope": "managed SSH destinations", "setting": "VerifyHostKeyDNS"}
