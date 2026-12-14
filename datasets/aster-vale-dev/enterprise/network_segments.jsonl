@@ -1,0 +1,18 @@
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.10.0/24", "network_role": "application", "record_id": "NET-0C95C7ECE1CE", "site_id": "SITE-HQ", "support_team": "Finance"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.11.0/24", "network_role": "application", "record_id": "NET-44575CF5B285", "site_id": "SITE-HQ", "support_team": "IT Operations"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.12.0/24", "network_role": "application", "record_id": "NET-7F26104F77A7", "site_id": "SITE-HQ", "support_team": "Finance"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.13.0/24", "network_role": "application", "record_id": "NET-0EB3E36BFB24", "site_id": "SITE-HQ", "support_team": "IT Operations"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.14.0/24", "network_role": "application", "record_id": "NET-4EA5EE68FEA0", "site_id": "SITE-DC", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.15.0/24", "network_role": "application", "record_id": "NET-423614833CBD", "site_id": "SITE-HQ", "support_team": "Operations"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.16.0/24", "network_role": "application", "record_id": "NET-65F98121A162", "site_id": "SITE-HQ", "support_team": "Operations"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.17.0/24", "network_role": "application", "record_id": "NET-A3F2C4B78AAC", "site_id": "SITE-DC", "support_team": "Warehouse"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.18.0/24", "network_role": "application", "record_id": "NET-D0960501F897", "site_id": "SITE-HQ", "support_team": "Customer Services"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.19.0/24", "network_role": "application", "record_id": "NET-ACEF2C15BCD3", "site_id": "SITE-DC", "support_team": "IT Operations"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.80.0/24", "network_role": "access_gateway", "record_id": "NET-48449A14A4FF", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.81.0/24", "network_role": "access_gateway", "record_id": "NET-5316CA1C5DDC", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.82.0/24", "network_role": "access_gateway", "record_id": "NET-A46E37632FA6", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.83.0/24", "network_role": "access_gateway", "record_id": "NET-BBB965AB0C80", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.84.0/24", "network_role": "access_gateway", "record_id": "NET-44C8031CB036", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.85.0/24", "network_role": "access_gateway", "record_id": "NET-B4944C6FF08D", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.86.0/24", "network_role": "access_gateway", "record_id": "NET-434C9B5AE514", "site_id": "SITE-HQ", "support_team": "Infrastructure"}
+{"available_at": "2026-12-10T12:00:00.000Z", "cidr": "10.24.87.0/24", "network_role": "access_gateway", "record_id": "NET-BDD2D3AF3A5A", "site_id": "SITE-HQ", "support_team": "Infrastructure"}

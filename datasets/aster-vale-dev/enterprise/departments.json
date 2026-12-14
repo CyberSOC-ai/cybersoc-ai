@@ -1,0 +1,62 @@
+[
+  {
+    "unit": "billing",
+    "department": "Finance",
+    "service": "Invoicing",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "build",
+    "department": "IT Operations",
+    "service": "Build and release",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "reports",
+    "department": "Finance",
+    "service": "Reporting",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "archive",
+    "department": "IT Operations",
+    "service": "Backup and records",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "gateway",
+    "department": "Infrastructure",
+    "service": "Routing and ingress",
+    "site_id": "SITE-DC"
+  },
+  {
+    "unit": "planning",
+    "department": "Operations",
+    "service": "Demand planning",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "analytics",
+    "department": "Operations",
+    "service": "Analytics",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "fulfillment",
+    "department": "Warehouse",
+    "service": "Inventory and dispatch",
+    "site_id": "SITE-DC"
+  },
+  {
+    "unit": "portal",
+    "department": "Customer Services",
+    "service": "Ordering portal",
+    "site_id": "SITE-HQ"
+  },
+  {
+    "unit": "quality",
+    "department": "IT Operations",
+    "service": "Release verification",
+    "site_id": "SITE-DC"
+  }
+]

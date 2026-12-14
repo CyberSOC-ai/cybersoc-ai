@@ -1,0 +1,6 @@
+{"department": "Finance", "family_name": "Bennett", "given_name": "Nadia", "principal_id": "P-1041", "role": "service_owner", "work_email": "nadia.bennett@aster-vale.example"}
+{"department": "IT Operations", "family_name": "Lee", "given_name": "Hassan", "principal_id": "P-1507", "role": "platform_operator", "work_email": "hassan.lee@aster-vale.example"}
+{"department": "Infrastructure", "family_name": "Khan", "given_name": "Maya", "principal_id": "P-2022", "role": "service_owner", "work_email": "maya.khan@aster-vale.example"}
+{"department": "Operations", "family_name": "Costa", "given_name": "Jonah", "principal_id": "P-2795", "role": "operator", "work_email": "jonah.costa@aster-vale.example"}
+{"department": "Warehouse", "family_name": "Rivera", "given_name": "Sofia", "principal_id": "P-3109", "role": "service_owner", "work_email": "sofia.rivera@aster-vale.example"}
+{"department": "Customer Services", "family_name": "Lavigne", "given_name": "Omar", "principal_id": "P-4247", "role": "operator", "work_email": "omar.lavigne@aster-vale.example"}

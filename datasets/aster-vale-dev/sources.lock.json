@@ -1,0 +1,101 @@
+{
+  "collection_id": "soc-rag-source-01",
+  "status": "local_source_collection",
+  "contents": "Unmodified publisher files with acquisition metadata",
+  "files": [
+    {
+      "path": "data/mitre/enterprise-attack-v20.1.json",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/enterprise-attack/enterprise-attack.json",
+      "retrieved_at_utc": "2026-12-14T14:22:53.293943+00:00",
+      "revision": "v20.1",
+      "kind": "STIX JSON bundle",
+      "bytes": 55277605,
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+      "objects": 26699,
+      "notice": "data/mitre/LICENSE.txt"
+    },
+    {
+      "path": "data/mitre/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/LICENSE.txt",
+      "retrieved_at_utc": "2026-12-14T14:22:53.293943+00:00",
+      "revision": "v20.1",
+      "kind": "Publisher license",
+      "bytes": 1354,
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e"
+    },
+    {
+      "path": "data/wazuh/wazuh-v4.14.9.tar.gz",
+      "url": "https://codeload.github.com/wazuh/wazuh/tar.gz/refs/tags/v4.14.9",
+      "retrieved_at_utc": "2026-12-14T14:22:53.293943+00:00",
+      "revision": "v4.14.9",
+      "kind": "Publisher source archive",
+      "bytes": 20352759,
+      "sha256": "9d58c1c3cc42b4a0ccfc9424a4fe2b3d6fc88731380e97b4c687374dd5012fdc",
+      "rule_files": 168,
+      "notice_inside_archive": "wazuh-4.14.9/LICENSE"
+    },
+    {
+      "path": "data/cve/CVE-2025-26465.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-26465",
+      "retrieved_at_utc": "2026-11-11T19:37:24.690779+00:00",
+      "revision": "2026-11-05T15:26:48.485Z",
+      "kind": "CVE record JSON",
+      "bytes": 10503,
+      "sha256": "e510f3c0f61d48589a034dd6257297141ba764af2bd1479d24b91b6708c1ce2e",
+      "reused_from": "shared-dev-v1",
+      "usage": {
+        "status": "local_review_only; retain publisher attribution/notices; source-specific redistribution scope not fully verified"
+      }
+    },
+    {
+      "path": "references/openssh-release-9.9p2.txt",
+      "url": "https://www.openssh.org/txt/release-9.9p2",
+      "retrieved_at_utc": "2026-11-11T19:37:26.843200+00:00",
+      "revision": "Snapshot pinned by sha256",
+      "kind": "Publisher plain-text advisory",
+      "bytes": 2531,
+      "sha256": "880195da4cd3620a29f7b041bdbc7b543c26abab77960e8c159f6d5ffc175252",
+      "reused_from": "shared-dev-v1",
+      "usage": {
+        "status": "local_review_only; retain publisher attribution/notices; source-specific redistribution scope not fully verified"
+      }
+    },
+    {
+      "path": "references/ubuntu-user-management.html",
+      "url": "https://ubuntu.com/server/docs/how-to/security/user-management/",
+      "retrieved_at_utc": "2026-11-11T19:07:51.292493+00:00",
+      "revision": "Snapshot pinned by sha256",
+      "kind": "Publisher HTML",
+      "bytes": 113262,
+      "sha256": "1627d2596fb010e4283bb736958a2a33dfc7b3991990d8c1047f51c7f48c6c0e",
+      "reused_from": "shared-dev-v1",
+      "usage": {
+        "status": "page_specific_reuse_rights_pending_review",
+        "label": "Publisher and repository identified; applicable Server page license not established. General Ubuntu licenses are not assumed to cover this page",
+        "notices": [
+          "NOTICE-UBUNTU-REPO"
+        ]
+      }
+    },
+    {
+      "path": "references/openbsd-sshd.html",
+      "url": "https://man.openbsd.org/sshd.8",
+      "retrieved_at_utc": "2026-11-11T19:07:50.850787+00:00",
+      "revision": "Snapshot pinned by sha256",
+      "kind": "Publisher HTML",
+      "bytes": 52724,
+      "sha256": "d7b4876de479a4d5c702467b2fbb6503dec35cca7a679bbb4d3db8255e9478a3",
+      "reused_from": "shared-dev-v1",
+      "usage": {
+        "status": "component_notices_collected",
+        "label": "OpenSSH manual-specific permissive notices; retain copyright and conditions",
+        "notices": [
+          "NOTICE-OPENSSH",
+          "NOTICE-SSHD-SOURCE",
+          "NOTICE-SSHDCONFIG-SOURCE",
+          "NOTICE-SSHCONFIG-SOURCE"
+        ]
+      }
+    }
+  ]
+}
