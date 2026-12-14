@@ -42,3 +42,5 @@ jobs:
         run: docker compose run --rm -T dev python -B -m unittest discover -s tests/runtime -v
       - name: Run baseline runner tests (no models required)
         run: docker compose run --rm -T dev python -B -m unittest discover -s tests/no_rag -v
+      - name: Run agent baseline tests (scripted model, no models or services)
+        run: docker compose run --rm -T dev python -B -m unittest discover -s tests/agents -v
